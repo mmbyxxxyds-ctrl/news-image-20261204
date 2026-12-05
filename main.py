@@ -204,17 +204,21 @@ def draw_icon(buf, kind, ox, oy):
         fill_rect(buf, ox + 22, oy + 36, 22, 3, INK)
         fill_rect(buf, ox + 22, oy + 44, 14, 3, INK)
     elif kind == "missile":
+        # flame first so it trails behind the tail, not over the body
+        fill_poly(buf, [(ox + 26, oy + 49), (ox + 18, oy + 43),
+                        (ox + 11, oy + 58)], ORANGE)
+        fill_poly(buf, [(ox + 24, oy + 48), (ox + 20, oy + 44),
+                        (ox + 15, oy + 53)], AMBER)
         thick_line(buf, ox + 22, oy + 46, ox + 48, oy + 18, 12, INK)
-        fill_poly(buf, [(ox + 48, oy + 18), (ox + 58, oy + 10),
-                        (ox + 54, oy + 24)], RED)
-        fill_poly(buf, [(ox + 30, oy + 42), (ox + 16, oy + 52),
-                        (ox + 28, oy + 52)], INK)
-        fill_poly(buf, [(ox + 26, oy + 34), (ox + 12, oy + 40),
-                        (ox + 24, oy + 44)], INK)
-        fill_poly(buf, [(ox + 22, oy + 46), (ox + 10, oy + 58),
-                        (ox + 16, oy + 44)], ORANGE)
-        fill_poly(buf, [(ox + 20, oy + 46), (ox + 13, oy + 54),
-                        (ox + 17, oy + 44)], AMBER)
+        # larger pointed nose cone (the old one was a tiny sliver)
+        fill_poly(buf, [(ox + 57, oy + 9), (ox + 54, oy + 23),
+                        (ox + 42, oy + 13)], RED)
+        # fins in RED: the old INK fins were invisible against the INK body,
+        # and sat on the body centreline instead of protruding past its edge
+        fill_poly(buf, [(ox + 23, oy + 45), (ox + 30, oy + 37),
+                        (ox + 36, oy + 50)], RED)
+        fill_poly(buf, [(ox + 23, oy + 45), (ox + 30, oy + 37),
+                        (ox + 17, oy + 32)], RED)
     elif kind == "plane":
         fill_poly(buf, [(ox + 8, oy + 34), (ox + 14, oy + 28),
                         (ox + 44, oy + 28), (ox + 56, oy + 32),

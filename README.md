@@ -49,8 +49,15 @@ and the PNG is encoded by hand (IHDR / IDAT / IEND, filter 0 per row,
 `zlib.compress(..., 6)`, no time chunks). Three runs produce byte-identical
 output:
 
-- sha256 `d1c02f72df2c2bd29d930d3f5d8220fbfdc5477e81c1474251769e51fd5f72fe`
-- 1024x1024 RGB, 82,332 bytes
+- sha256 `bfed8235f30f21adfecaa98df72c3f2db336f8e3882c348d9a2232e4f2a77090`
+- 1024x1024 RGB, 82,386 bytes
+
+Revision (2026-12-06): the missile icon on card 3 was redrawn — the old
+nose cone was a tiny sliver, the old fins were drawn in the same dark
+colour as the body and sat on its centreline, so neither read at all.
+The new icon has a larger pointed red nose cone, red fins that protrude
+past the body's edge on both sides, and the flame trailing behind the
+tail instead of over the body.
 
 ## License
 
